@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          String          @id @default(cuid())
+  username    String          @unique
+  displayName  String?
+  bio         String?
+  avatar      String?
+  passwordHash String?
+  rep         Int             @default(0)
+  level       Int             @default(1)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  posts       Post[]
+  comments    Comment[]
+  likes       Like[]
+  submissions Submission[]
+  joined      ChallengeParticipant[]
+}
+
+model Post {
+  id          String      @id @default(cuid())
+  title       String
+  content     String
+  category    String      @default("GENERAL")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  author      User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId    String
+  comments    Comment[]
+  likes       Like[]
+
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model Comment {
+  id          String    @id @default(cuid())
+  content     String
+  createdAt   DateTime  @default(now())
+
+  author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId    String
+
+  post        Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId      String
+
+  @@index([postId])
+  @@index([authorId])
+}
+
+model Like {
+  id          String    @id @default(cuid())
+  createdAt   DateTime  @default(now())
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+
+  post        Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId      String
+
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model Challenge {
+  id              String                 @id @default(cuid())
+  title           String
+  slug            String                 @unique
+  description     String
+  status          String                 @default("ACTIVE")
+  prizeRep        Int                    @default(0)
+  startsAt        DateTime?
+  endsAt          DateTime?
+  createdAt       DateTime               @default(now())
+
+  participants    ChallengeParticipant[]
+  submissions     Submission[]
+
+  @@index([status])
+  @@index([endsAt])
+}
+
+model ChallengeParticipant {
+  id          String     @id @default(cuid())
+  joinedAt    DateTime   @default(now())
+
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+
+  challenge   Challenge  @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  challengeId String
+
+  @@unique([userId, challengeId])
+  @@index([challengeId])
+}
+
+model Submission {
+  id          String      @id @default(cuid())
+  title       String
+  content     String
+  status      String      @default("SUBMITTED")
+  createdAt   DateTime    @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+
+  challenge   Challenge   @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  challengeId String
+
+  @@index([userId])
+  @@index([challengeId])
+}
+

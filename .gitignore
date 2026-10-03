@@ -39,3 +39,31 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+# local database
+/dev.db
+/dev.db-journal
+/dev.db-shm
+/dev.db-wal
+
+# generated Prisma client
+/generated/prisma/
+
+# Prisma CLI helper artifacts
+/.agents/
+/.claude/
+/.windsurf/
+/skills-lock.json
+.neon
+
+.env
+.env.*
+!.env.example
+
+/dev-backup.db
+/dev-before-postgres-*.db
+
+/prisma/migrations-sqlite-backup-*
+/scripts/migrate-sqlite-to-postgres.ts

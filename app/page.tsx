@@ -1,69 +1,201 @@
-import Image from "next/image";
+﻿import Navbar from "./components/Navbar";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="site-shell">
+      <Navbar />
+
+      <section className="hero">
+        <div className="hero-grid" />
+
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="status-dot" />
+            Building in public В· 001
+          </div>
+
+          <h1>
+            Build something
+            <span> worth belonging to.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="hero-description">
+            JKS is a digital community for people who create, compete,
+            collaborate and push ideas forward.
           </p>
+
+          <div className="hero-actions">
+            <button className="primary-button">
+              Enter community
+              <span>в†’</span>
+            </button>
+
+            <button className="secondary-button">
+              Explore the idea
+            </button>
+          </div>
+
+          <div className="hero-meta">
+            <div>
+              <span className="meta-value">01</span>
+              <span className="meta-label">Community</span>
+            </div>
+
+            <div>
+              <span className="meta-value">в€ћ</span>
+              <span className="meta-label">Possibilities</span>
+            </div>
+
+            <div>
+              <span className="meta-value">24/7</span>
+              <span className="meta-label">Building</span>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-orbit">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit orbit-three" />
+
+          <div className="core-card">
+            <div className="core-label">JKS SYSTEM</div>
+
+            <div className="core-logo">J</div>
+
+            <div className="core-bottom">
+              <span>Community / 001</span>
+              <span>Live</span>
+            </div>
+          </div>
+
+          <div className="floating-card card-top">
+            <span className="floating-label">CURRENTLY</span>
+            <strong>BUILDING</strong>
+          </div>
+
+          <div className="floating-card card-bottom">
+            <span className="floating-label">NEXT</span>
+            <strong>COMMUNITY</strong>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="manifesto" className="manifesto">
+        <div className="section-kicker">01 / MANIFESTO</div>
+
+        <div className="manifesto-layout">
+          <h2>
+            Not another place
+            <br />
+            to <em>scroll.</em>
+          </h2>
+
+          <div className="manifesto-copy">
+            <p>
+              The internet gave everyone a voice. JKS is about giving that
+              voice somewhere meaningful to go.
+            </p>
+
+            <p>
+              Create something. Bring an idea. Challenge someone. Build a
+              reputation. Find people moving in the same direction.
+            </p>
+
+            <a href="#community" className="text-link">
+              See how it works <span>в†—</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="challenges" className="feature-section">
+        <div className="section-kicker">02 / THE LOOP</div>
+
+        <div className="feature-grid">
+          <article className="feature-card feature-main">
+            <div>
+              <span className="feature-number">01</span>
+              <h3>Create</h3>
+              <p>
+                Publish ideas, work, concepts and experiments. Your profile
+                becomes a record of what you actually make.
+              </p>
+            </div>
+
+            <span className="feature-arrow">в†—</span>
+          </article>
+
+          <article className="feature-card">
+            <span className="feature-number">02</span>
+            <h3>Challenge</h3>
+            <p>
+              Weekly challenges turn passive audiences into participants.
+            </p>
+          </article>
+
+          <article className="feature-card">
+            <span className="feature-number">03</span>
+            <h3>Build reputation</h3>
+            <p>
+              Earn REP through contribution, consistency and community impact.
+            </p>
+          </article>
+
+          <article className="feature-card feature-dark">
+            <span className="feature-number">04</span>
+            <h3>Belong</h3>
+            <p>
+              The goal is simple: find your people and build something bigger
+              together.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="community" className="community-section">
+        <div className="community-panel">
+          <div>
+            <div className="section-kicker">03 / COMMUNITY</div>
+            <h2>
+              The first members
+              <br />
+              are already <em>watching.</em>
+            </h2>
+          </div>
+
+          <div className="community-right">
+            <div className="live-line">
+              <span className="status-dot" />
+              SYSTEM STATUS
+              <strong>BUILDING</strong>
+            </div>
+
+            <p>
+              JKS will launch in stages. The first version is being built
+              publicly, one feature at a time.
+            </p>
+
+            <button className="outline-button">
+              Join the early access
+              <span>в†’</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="brand footer-brand">
+          <span className="brand-mark">J</span>
+          <span>JKS</span>
+        </div>
+
+        <div className="footer-center">
+          BUILD. CREATE. BELONG.
+        </div>
+
+        <div className="footer-right">001 / 2026</div>
+      </footer>
+    </main>
   );
 }
